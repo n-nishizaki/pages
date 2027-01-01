@@ -1,0 +1,261 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>ちんこっち｜星の育成日記</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#d3c9ed 1px,transparent 1px) 0 0/15px 15px,#f2edf9;color:#30254a;font: bold 15px/1.55 system-ui,sans-serif}main{max-width:474px;margin:auto;padding:14px}header,nav,.row,.review-stars{display:flex;align-items:center;justify-content:space-between;gap:6px}h1{font-size:28px;letter-spacing:-2px;margin:0}small,footer{font-size:12px}article,button,aside,dialog,details{background:#fffdf6;border:2px solid #30254a;border-radius:20px;box-shadow:0 4px #30254a;color:inherit}article{overflow:hidden;margin:14px 0}nav{padding:11px;font-size:13px}figure{margin:0;text-align:center;padding:15px 0 0;background:radial-gradient(ellipse 73% 23% at bottom,#c3e5a2 99%,transparent),radial-gradient(circle at 85% 27%,#ffe886 7%,transparent 7.3%),linear-gradient(#a5dbff,#ffefcb)}svg{width:190px;display:block;margin:auto}b{display:inline-block;padding:5px 12px;background:white;border-radius:17px;border:2px solid;font-size:14px}aside,details,dialog{padding:15px;margin:14px 0}button{font:inherit;padding:11px 9px;border-radius:14px;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(3px);box-shadow:none}button:disabled{opacity:.48}button.wide{display:block;width:100%;margin:10px 0 4px;background:#ffda70}.row>*{flex:1;text-align:center;min-width:0}em{display:block;font:26px system-ui}progress{width:94%;height:10px;display:block;margin:4px auto;accent-color:#7970de}summary{cursor:pointer}footer{text-align:center;padding:10px}dialog{margin:auto;width:min(94%,420px);max-height:86dvh}dialog::backdrop{background:#24143c99}fieldset{border:0;padding:0;min-width:0}textarea{display:block;width:100%;font:16px system-ui;margin:8px 0;border-radius:10px;padding:9px}.review-stars label{font-size:23px;cursor:pointer}.review-stars{margin:15px 0}.review-stars input{margin:0}.review-stars span:before{content:'★';color:#aba8bc}.review-stars input:checked+span:before,.review-stars label:has(~ label input:checked) span:before{color:#e49c00}#closeReview{float:right;margin-top:-52px}h2{font-size:20px;margin:0 0 12px}.entry{border-top:1px dashed #b6aec6;padding:10px 0}.entry svg{width:70px;float:right}.entry:after{content:'';clear:both;display:block}p{margin:10px 0}#warn{color:#a32445}a{color:#4d4095}@media(prefers-reduced-motion:no-preference){.pet{animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}}
+</style><main><header><h1>ちんこっち</h1><small id="gen"></small><button onclick="book()">図鑑 <span id="count"></span></button></header>
+<div id="warn"></div><div id="app"></div>
+<details><summary>遊び方 ・ セーブについて</summary><p>おとな向けの育成コメディ。最初の選択から4・5・10・5時間で節目が来るよ。進化待ちは時間も消耗もストップ。朝晩のぞいてみよう。</p>
+<p>各お世話は1時間ごとに＋40、コイン＋2。各期のはじめに再使用できるよ。特別食は各期1つ。各期のお世話回数や選択で姿が変わるよ。</p>
+<p>記録はこのブラウザだけ。サイトデータを消すと失われます。複数タブの同時使用は避けてください。ゲーム内の数値は架空です。医学的な基準や診断には使えません。</p>
+<a href="https://www.nhs.uk/conditions/phimosis/" target="_blank" rel="noreferrer">NHS｜包皮</a> ・ <a href="https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis)" target="_blank" rel="noreferrer">WHO｜性感染症</a> ・ <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/erectile-dysfunction/definition-facts" target="_blank" rel="noreferrer">NIDDK｜ED</a></details>
+<footer><button id="openReview">✉ 感想を送る</button><p id="mode"></p>星の育成日記　・　v2.1</footer></main>
+<dialog id="album"><button style="float:right" onclick="el('album').close()">閉じる</button><div id="entries"></div></dialog>
+<dialog class="app-review-dialog" id="appReviewDialog" aria-labelledby="appReviewTitle" data-endpoint="https://script.google.com/macros/s/AKfycbz2hL8cSlI9pFOwCeWYLa2WwVmLGXRgmLZGcDnZOXcKAabf0z_A4ZR9cvtf4So7hulQ/exec">
+  <div class="detail-head">
+    <h2 id="appReviewTitle" tabindex="-1">感想を送る</h2>
+    <button type="button" class="close" id="closeReview" aria-label="閉じる">×</button>
+  </div>
+  <form id="appReviewForm">
+    <fieldset id="appReviewFields">
+      <legend>使ってみて、どうでしたか？</legend>
+      <div class="review-stars">
+        <label><input type="radio" name="rating" value="1" required aria-label="星1つ"><span aria-hidden="true"></span></label>
+        <label><input type="radio" name="rating" value="2" required aria-label="星2つ"><span aria-hidden="true"></span></label>
+        <label><input type="radio" name="rating" value="3" required aria-label="星3つ"><span aria-hidden="true"></span></label>
+        <label><input type="radio" name="rating" value="4" required aria-label="星4つ"><span aria-hidden="true"></span></label>
+        <label><input type="radio" name="rating" value="5" required aria-label="星5つ"><span aria-hidden="true"></span></label>
+      </div>
+      <label for="appReviewComment">ひとこと <small>（任意）</small></label>
+      <p><small>個人情報・病歴は書かないでください。評価とコメントにアプリ名と受付IDを添えて開発者に送ります（最大290文字）。</small></p><textarea id="appReviewComment" name="comment" rows="3" maxlength="290" placeholder="応援メッセージや、改善してほしいことがあれば、お聞かせください。"></textarea>
+      <button type="submit" class="primary" id="sendReview">送る</button>
+    </fieldset>
+  </form>
+  <p class="review-status" id="appReviewStatus" role="status"></p>
+  <div id="appReviewDone" hidden>
+    <p>ご協力ありがとうございます。</p>
+    <button type="button" class="primary" id="closeReviewDone">閉じる</button>
+  </div>
+</dialog>
+<script>
+(() => {
+ const dialog = document.getElementById('appReviewDialog');
+ const endpoint = dialog.dataset.endpoint;
+ const title = document.getElementById('appReviewTitle');
+ const close = document.getElementById('closeReview');
+ const form = document.getElementById('appReviewForm');
+ const fields = document.getElementById('appReviewFields');
+ const status = document.getElementById('appReviewStatus');
+ const send = document.getElementById('sendReview');
+ const done = document.getElementById('appReviewDone');
+ let pending = null;
+ let sent = false;
+
+ document.getElementById('openReview').addEventListener('click', () => {
+  if (sent) {
+   sent = false;
+   title.textContent = '感想を送る';
+   close.hidden = false;
+   form.hidden = false;
+   done.hidden = true;
+  }
+  if (!endpoint) {
+   status.textContent = 'このプレビューでは送信できません。';
+   send.disabled = true;
+  }
+  dialog.showModal();
+ });
+ close.addEventListener('click', () => dialog.close());
+ document.getElementById('closeReviewDone').addEventListener('click', () => dialog.close());
+
+ form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!endpoint || fields.disabled || sent) return;
+  const inputs = new FormData(form);
+  const rating = inputs.get('rating');
+  const comment = '【ちんこっち】' + String(inputs.get('comment') ?? '').trim();
+  if (!/^[1-5]$/.test(rating) || comment.length > 300) return;
+
+  // Reuse the ID if the browser lost the receipt after GAS saved the review.
+  if (!pending || pending.rating !== rating || pending.comment !== comment) {
+   pending = { id: crypto.randomUUID?.() ?? 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>((crypto.getRandomValues(new Uint8Array(1))[0] & (c==='x'?15:3))|(c==='x'?0:8)).toString(16)), rating, comment };
+  }
+  fields.disabled = true;
+  status.textContent = '送信中…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+   const response = await fetch(endpoint, {
+    method: 'POST',
+    credentials: 'omit',
+    body: new URLSearchParams(pending),
+    signal: controller.signal,
+   });
+   if (!response.ok) throw new Error('Review request failed');
+   const receipt = await response.json();
+   if (receipt.ok !== true || receipt.id !== pending.id) throw new Error('Missing review receipt');
+   form.reset();
+   form.hidden = true;
+   sent = true;
+   pending = null;
+   status.textContent = '';
+   title.textContent = '感想を受け付けました';
+   close.hidden = true;
+   done.hidden = false;
+   if (dialog.open) title.focus();
+  } catch {
+   status.textContent = '送信を確認できませんでした。時間をおいて、もう一度お試しください。';
+  } finally {
+   clearTimeout(timeout);
+   fields.disabled = false;
+  }
+ });
+})();
+</script>
+<script>
+const stories=[
+['星から来た小さな妖精。名前を聞いたら、もじもじ。|あだ名を提案|本人が話すのを待つ|気に入った呼び名は自分で選べる。','初対面でぎゅっとしたい！ どうする？|「いい？」と聞く|手を振って挨拶|触れる前に気持ちを確かめよう。'],
+['おふろで「そこは痛い！」と声がした。|洗う手を止める|大人に相談|子どもの包皮は無理にむかない。痛みがあれば医師に相談しよう。','着替え中に友達が入ってきそう。|ノックをお願い|カーテンを閉める|自分のプライバシーを守っていい。','くすぐり大会で「もうやめて」の声。|手を離す|別の遊びを提案|笑っていても、やめてと言われたらすぐにやめよう。','嫌なことを秘密にしてと言われた。|家族に話す|先生を頼る|困った秘密は一人で抱えなくていい。'],
+['みんなと成長のペースが違う気がする。|鏡から離れて散歩|保健室で相談|体の変化には個人差があるよ。','友達の見た目をからかう声がする。|話題を変える|本人に声をかける|体の特徴で人の価値は決まらない。','友達の写真を載せたい。|本人に確認|風景だけ使う|撮影と公開の許可は別々だよ。','昨日OKしたことが今日は嫌だ。|今日は断る|別の案を伝える|同意はいつでも取り消せる。','体の悩みが検索結果にずらり。|公的情報を探す|信頼できる人に相談|広告の断言をうのみにしないでね。','友達から内緒の相談。|黙って聞く|必要な助けを聞く|本人の許可なく話を広めないでね。'],
+['恋人が検査の話を切り出した。|一緒に調べる|不安を聞く|症状のない性感染症もある。検査は医療機関に相談できるよ。','デートの途中、相手が急に黙った。|いったん止まる|気持ちを聞く|沈黙は同意のしるしではないよ。','「体のサイズで魅力が決まる」って本当？|自慢の料理を披露|相手の話を聞く|体の数値は人の魅力を測る物差しにはならない。','予防について話す時間を作りたい。|自分から話す|話せる時間を聞く|コンドームの適切な使用は多くの性感染症のリスクを下げるよ。','知らない人から写真の要求が届いた。|ブロック|通報|見せたくないものを見せる義務はない。','「誰でも治る！」という広告。|医師に相談|広告を閉じる|ゲームの食材には現実の治療効果を設定していないよ。','友人が感染を心配している。|相談先を探す|話を聞く|感染の心配があるときは、症状だけで判断しないでね。','パートナーと距離の好みが違う。|希望を聞く|自分の希望を話す|親しい間柄でもお互いの境界を尊重しよう。'],
+['年を取ったら誰でもEDになるのかな。|専門家に聞く|公的資料を読む|年齢とともに起こりやすくなるけれど、必ず起こるわけではないよ。','昔の写真を見てため息。|今の自分を描く|思い出話をする|体が変化しても自分の大切さは変わらない。','診察で言いにくい悩みがある。|メモに書く|二人で話せるか聞く|体の悩みは医師に相談できるよ。','長年の相棒と星に帰る日。|手をつないでいいか聞く|並んで歩く|何年一緒にいても気持ちの確認は大切。']]
+const forms=[
+'ふつうの神様|３つのお世話を均等に|平凡を極め、町内の祝日になった。|🌱',
+'おむすび大臣|ごはんを多めに|米粒ひとつで議会を動かした。|🍙',
+'泡の伯爵|おふろを多めに|泡風呂の泡に乗って出国した。|🫧',
+'夜ふかしDJ|あそびを多めに|最後の曲が長すぎて朝になった。|🎧',
+'岩の仙人|お世話が合計１回以下|動かなすぎて地図に載った。|🪨',
+'においの王|にんにくを３回以上|向かい風にも勝った。|🧄',
+'甲羅の宿主|すっぽんを３回以上|背中に露天風呂を開いた。|🐢',
+'まんぷく流星|ごはんを３回以上、他２種は合計２回以下|最後の一口を追って大気圏へ。|☄️',
+'雲の洗濯屋|おふろを３回以上、他２種は合計２回以下|洗いすぎて雲まで真っ白。|☁️',
+'永久機関|あそびを３回以上、他２種は合計２回以下|観覧車を足で回し続けた。|🎡',
+'先手の達人|上の選択肢を４回以上|返事が速すぎて未来から届いた。|⚡',
+'熟考のフクロウ|下の選択肢を４回以上|考え抜いた末の答えは「また明日」。|🦉',
+'銀河の料理長|特別食を２種とも２回ずつ|究極のスープで銀河をひと煮立ち。|🪐',
+'透明な伝説|お世話ゼロで上下交互に選択|姿を見た人がいないのに銅像ができた。|👻',
+'虹の曲芸師|３種のお世話を各２回以上、同数に|虹の上で皿を回し、雨を拍手に変えた。|🌈'].map(x=>x.split('|'))
+const stages=['妖精期','幼少期','思春期','青年期','老年期'],duration=[0,4,5,10,5],labels=['ごはん','おふろ','あそぶ','にんにく','すっぽん'],icons=['🍙','🛁','⚽','🧄','🐢']
+const demo=location.hash==='#demo',H=demo?1000:3600000,key='star.v2.'+(demo?'demo':'real'),el=id=>document.getElementById(id)
+const pick=a=>a[Math.floor(Math.random()*a.length)]
+function fresh(old){return {generation:(old?.generation||0)+1,coins:10+Math.floor((old?.coins||0)/2),album:old?.album||{},seen:old?.seen||[],stage:0,phase:'start',elapsed:0,last:Date.now(),meters:[80,80,80],care:[0,0,0,0,0],used:[-1,-1,-1],meal:false,choices:'',message:'星から来たよ。よろしくね！'}}
+function outcome(x){
+ const [a,b,c,d,e]=x.care,total=a+b+c,m=Math.max(a,b,c),n=x.choices.split('1').length-1
+ if(d>=2&&e>=2)return 12
+ if(!total&&['01010','10101'].includes(x.choices))return 13
+ if(a>=2&&a===b&&b===c)return 14
+ let pool=[]
+ if(total<=1)pool.push(4)
+ if(d>=3)pool.push(5)
+ if(e>=3)pool.push(6)
+ if(total-m<=2&&m>=3)pool.push(7+x.care.indexOf(m))
+ if(n<=1)pool.push(10)
+ if(n>=4)pool.push(11)
+ let base=a===b&&b===c?0:1+pick([0,1,2].filter(i=>x.care[i]===m))
+ if(!pool.length)return base
+ let unseen=pool.filter(i=>!x.album[i])
+ return Math.random()<.85?pick(unseen.length?unseen:pool):base
+}
+let s,failed=false
+try{s=JSON.parse(localStorage.getItem(key))}catch{}
+s=s||fresh()
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{failed=true;el('warn').textContent='保存できません。閉じると記録が失われます。'}}
+function eventStart(){
+ const ids=stories[s.stage].map((_,i)=>s.stage+'-'+i),newIds=ids.filter(id=>!s.seen.includes(id))
+ s.event=pick(newIds.length?newIds:ids);s.phase='question';save()
+}
+function tick(now=Date.now()){
+ if(s.phase!=='play')return
+ const time=Math.min(duration[s.stage],s.elapsed+Math.max(0,now-s.last)/H)
+ s.meters=s.meters.map((v,i)=>Math.max(0,v-(time-s.elapsed)*[8,5,6][i]))
+ s.last=Math.max(s.last,now);s.elapsed=time
+ if(Math.min(...s.meters)<0.00001)s.message="電池切れ…ちょっと休憩！"
+ if(time>=duration[s.stage])eventStart()
+}
+function can(i){return s.phase==='play'&&(i<3?s.elapsed-s.used[i]>=1:!s.meal&&s.coins>=6)}
+function care(i){
+ if(!can(i))return
+ s.care[i]++
+ if(i<3){s.used[i]=s.elapsed;s.coins+=2;s.meters[i]=Math.min(100,s.meters[i]+40)}
+ else{s.meal=true;s.coins-=6;s.meters[0]=Math.min(100,s.meters[0]+60)}
+ s.message=['お米の数だけ夢がある！','泡でひげが生えた！','もう一回！…ちょっと休む。','息で窓が開いた。','背中が丸くなった気分。'][i]
+}
+function choose(i){
+ if(s.phase!=='question')return
+ s.choices+=i
+ if(s.stage<4){const k=(s.stage+i)%3;s.meters[k]=Math.min(100,s.meters[k]+15)}
+ if(!s.seen.includes(s.event))s.seen.push(s.event)
+ s.coins+=3;s.phase='reply'
+}
+function next(){
+ if(s.phase!=='reply')return
+ if(s.stage===4){
+ s.result=outcome(s);s.phase='end';s.first=!s.album[s.result]
+ if(s.first)s.coins+=10
+ s.album[s.result]=(s.album[s.result]||0)+1;return}
+ s.stage++;s.phase='play';s.elapsed=0;s.last=Date.now();s.used=[-1,-1,-1];s.meal=false
+ s.message=['','靴がぴったり！','髪が１本、反抗期。','ネクタイ、似合う？','まだまだ現役じゃ。'][s.stage]
+ if(s.stage===3)s.stats=[(8+Math.random()*10).toFixed(1),(2+Math.random()*3).toFixed(1),pick(['こんにゃく','グミ','りんご','岩石','ダイヤモンド'])]
+}
+function pet(p,r=-1){
+ const tint=['#ffe68c','#ffd1b3','#ffaf93','#ffc49b','#fff2df'][p],face=r<0?tint:'hsl('+r*47+',78%,79%)'
+ return `<svg viewBox="0 0 220 210" aria-hidden="true"><ellipse cx="110" cy="194" rx="62" ry="7" fill="#80b572"/><text x="19" y="59" fill="white" font-size="26">✦</text>
+<g class="pet" stroke="#30254a" stroke-width="4" stroke-linecap="round" fill="#fff9e5">
+<path d="M68 103Q20 86 24 59M152 103Q195 116 196 77M85 131L61 177M139 133L148 181" fill="none"/>
+<path fill="#ff896e" d="M62 173Q27 157 28 188Q68 199 62 173M147 178Q185 161 183 188Q144 202 147 178M27 66Q-1 55 30 39Q42 34 27 66M193 84Q177 49 207 62Q219 75 193 84"/>
+<g transform="translate(110 150) scale(${r<0?.78+p*.065:.8+r%4*.12} ${r<0?.78+p*.055:.82+r%3*.08}) translate(-110 -150)">
+<path fill="${face}" d="M47 106Q45 40 109 37Q167 34 175 104Q183 156 114 155Q45 158 47 106Z"/>
+${r>=0?'<text x="110" y="51" stroke="none" text-anchor="middle" font-size="44">'+forms[r][3]+'</text>':['<ellipse cx="110" cy="24" rx="32" ry="7" stroke="#db9614"/>','<path fill="#8ccbbe" d="M59 61Q99 0 153 49L166 61Z"/>','<path d="M110 36Q130 14 108 13"/>','<path fill="#97b2fd" d="M82 148L110 160L138 148V174L110 160L82 174Z"/>','<circle cx="87" cy="88" r="18"/><circle cx="133" cy="88" r="18"/><path d="M105 88H115"/>'][p]}
+<path d="M87 85v7M133 85v7M100 112q10 ${r<0&&Math.min(...s.meters)<20?-12:13} 20 0" fill="none"/>
+<path stroke="#f48a89" stroke-width="8" d="M69 108h7M144 108h7"/></g></g></svg>`
+}
+function book(){
+ const found=Object.keys(s.album)
+ el('entries').innerHTML='<h2>星の図鑑</h2><p>出会った物語　'+s.seen.length+'件</p>'+(found.length?found.map(i=>'<div class="entry">'+pet(4,+i)+forms[i][0]+' ×'+s.album[i]+'<br><small>'+forms[i][2]+'</small></div>').join(''):'最初の旅を終えると、ここに思い出が残るよ。')
+ el('album').showModal();el('album').scrollTop=0
+}
+function btn(t,action){return '<button class="wide" onclick="act(\''+action+'\')">'+t+'</button>'}
+function clock(h){let n=Math.ceil(h*(demo?1:3600));return demo?n+'秒':[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(i=>String(i).padStart(2,'0')).join(':')}
+function draw(){
+ let p=s.stage,f=s.phase,end=f==='end',playing=f==='play',q=s.event?stories[p][+s.event.split('-')[1]]?.split('|'):null
+ el('gen').textContent=(demo?'体験版 ':'')+'第'+s.generation+'世代'
+ el('count').textContent=Object.keys(s.album).length+'件'
+ let txt=end?forms[s.result][0]:playing||f==='start'?s.message:'ちょっと、聞いてくれる？'
+ let html='<article><nav>'+stages[p]+'　'+(p+1)+'/5 <span id="timer">'+(end?'旅立ち':playing?clock(duration[p]-s.elapsed):'時間停止中')+'</span> 🪙 '+s.coins+'</nav><figure><b>'+txt+'</b>'+pet(p,end?s.result:-1)+'</figure>'
+ if(playing)html+='<nav class="row">'+['満腹','清潔','ごきげん'].map((n,i)=>'<div>'+n+' <span id="m'+i+'"></span><progress max="100" id="v'+i+'"></progress></div>').join('')+'</nav>'
+ html+='</article>'
+ if(f==='start')html+='<aside>どんな星になるかは、育て方しだい。<p>失敗も図鑑の１ページ。最初の相談に答えて、妖精を育てよう。</p>'+btn('育成をはじめる →','start')+'</aside>'
+ if(playing)html+='<div class="row">'+labels.slice(0,3).map((n,i)=>'<button id="care'+i+'" style="background:'+['#ffda70','#a7e4fd','#b0efc1'][i]+'" onclick="act('+i+')"><em>'+icons[i]+'</em>'+n+'<br><small id="cool'+i+'"></small></button>').join('')+'</div><details><summary>特別食のお店　🪙 6 / 個</summary><p>満腹＋60。各期１つまで。'+(s.meal?'今期は食べたよ。':'')+'</p><div class="row">'+[3,4].map(i=>'<button onclick="act('+i+')" '+(can(i)?'':'disabled')+'>'+icons[i]+labels[i]+'</button>').join('')+'</div></details><small>今回のお世話　'+s.care.map((n,i)=>icons[i]+n).join('　')+'</small>'
+ if(f==='question'||f==='reply')html+='<aside><small>✦ '+stages[p]+'の物語　・　'+(f==='question'?'どちらを選ぶ？':'選択の記録　🪙 ＋3')+'</small><p>'+q[0]+'</p>'+(f==='question'?btn(q[1],'a')+btn(q[2],'b'):'<b>'+q[1+Number(s.choices.slice(-1))]+'</b><small> '+(p<4?['満腹','清潔','ごきげん'][(p+Number(s.choices.slice(-1)))%3]+' ＋15':'')+'</small><p>'+q[3]+'</p>'+btn(p===4?'結末を見る':stages[p+1]+'へ進化 →','next'))+'</aside>'
+ if(end)html+='<aside><small>'+(s.first?'NEW！ 図鑑登録　🪙 ＋10':'再会！')+'　称号「'+forms[s.result][0]+'」</small><h2>'+forms[s.result][2]+'</h2><p></p><small>図鑑・称号・コイン半分を引き継ぐよ。</small>'+btn('次の妖精を迎える','again')+'<button class="wide" onclick="el(\'openReview\').click()">遊んだ感想を送る</button></aside>'
+ if(s.stats)html+='<aside><small>個体の記録　・　ゲーム内の架空の値</small><div class="row">'+['最大長','最大径','最大固さ'].map((t,i)=>'<div><small>'+t+'</small><br>'+s.stats[i]+(i<2?' cm':'')+'</div>').join('')+'</div></aside>'
+ el('app').innerHTML=html
+ el('mode').innerHTML=demo?'体験版　1時間＝1秒・別セーブ<br><a href="#" onclick="switchMode(false);return false">通常版へ</a>':'自動保存 ・ <a href="#demo" onclick="switchMode(true);return false">時間を早めて体験する</a>'
+ if(playing)update()
+}
+function switchMode(d){location.hash=d?'demo':'';location.reload()}
+function update(){
+ el('timer').textContent=(s.stage===4?'旅立ちまで ':'進化まで ')+clock(duration[s.stage]-s.elapsed)
+ for(let i=0;i<3;i++){
+ el('m'+i).textContent=Math.round(s.meters[i]);el('v'+i).value=s.meters[i]
+ el('care'+i).disabled=!can(i);el('cool'+i).textContent=can(i)?'＋40':clock(1+s.used[i]-s.elapsed)
+ }
+}
+function act(a){
+ tick()
+ if(typeof a==='number')care(a)
+ else if(a==='start'&&s.phase==='start')eventStart()
+ else if(a==='a'||a==='b')choose(+(a==='b'))
+ else if(a==='next')next()
+ else if(a==='again'&&s.phase==='end')s=fresh(s)
+ save();draw()
+}
+function loop(){
+ if(s.phase!=='play')return
+ tick()
+ if(s.phase==='play')update();else draw()
+}
+tick();save();draw()
+setInterval(loop,demo?100:1000)
+document.addEventListener('visibilitychange',loop)
+window.addEventListener('pageshow',loop)
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){s=JSON.parse(e.newValue);tick();draw()}})
+</script></html>
